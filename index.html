@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Grand Hotel: fonte gratuita mais próxima do Billabong usado pelo Instagram -->
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ig: linear-gradient(180deg,#833ab4 0%,#c13584 28%,#e1306c 52%,#fd1d1d 76%,#fcb045 100%);
+      --sys: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      font-family: var(--sys);
+      background: #fafafa;
+      color: #262626;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Mobile: fundo gradiente igual ao app ── */
+    @media (max-width: 735px) {
+      body { background: var(--ig); }
+    }
+
+    /* ════════════════════════
+       TELA 1 — LOGIN
+    ════════════════════════ */
+    #login-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px 0;
+    }
+
+    @media (max-width: 735px) {
+      #login-screen { justify-content: flex-start; padding-top: 52px; }
+    }
+
+    .main-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      width: 100%;
+      max-width: 935px;
+    }
+
+    /* ── Área do telefone (só desktop) ── */
+    .phone-area {
+      display: none;
+      position: relative;
+      width: 380px;
+      height: 581px;
+      flex-shrink: 0;
+    }
+    @media (min-width: 736px) { .phone-area { display: block; } }
+
+    /* Telefone de fundo */
+    .phone-bg {
+      position: absolute;
+      left: calc(50% + 46px);
+      top: calc(50% + 28px);
+      transform: translate(-50%,-50%);
+      width: 216px; height: 440px;
+      background: #1c1c1e;
+      border-radius: 38px;
+      border: 2px solid #3a3a3c;
+      box-shadow: 0 0 0 1px #444, 0 16px 40px rgba(0,0,0,.25);
+      overflow: hidden;
+      z-index: 1;
+    }
+    .phone-bg-screen {
+      position: absolute; inset: 0;
+      border-radius: 36px;
+      background: var(--ig);
+      opacity: .35;
+    }
+
+    /* Telefone principal */
+    .phone-main {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%,-50%);
+      width: 234px; height: 474px;
+      background: #1c1c1e;
+      border-radius: 40px;
+      border: 2px solid #3d3d3f;
+      box-shadow: 0 0 0 1px #555, inset 0 0 0 1px #000, 0 28px 56px rgba(0,0,0,.4);
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .phone-screen {
+      position: absolute; inset: 0;
+      border-radius: 38px;
+      background: var(--ig);
+      overflow: hidden;
+    }
+
+    /* Dynamic Island */
+    .dynamic-island {
+      position: absolute;
+      top: 11px; left: 50%;
+      transform: translateX(-50%);
+      width: 92px; height: 28px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 20;
+    }
+
+    /* Barra de status */
+    .status-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 50px;
+      display: flex; align-items: flex-start;
+      padding: 15px 18px 0;
+      justify-content: space-between;
+      z-index: 15;
+    }
+    .status-time { font-size: 11px; font-weight: 700; color: #fff; letter-spacing: -.3px; }
+    .status-icons { display: flex; align-items: center; gap: 5px; }
+    .status-icons svg { fill: #fff; }
+
+    /* Carrossel */
+    .slides-track {
+      display: flex; width: 300%; height: 100%;
+      animation: ig-slide 9s steps(1) infinite;
+    }
+    @keyframes ig-slide {
+      0%   { transform: translateX(0); }
+      33%  { transform: translateX(-33.333%); }
+      66%  { transform: translateX(-66.666%); }
+      100% { transform: translateX(0); }
+    }
+
+    .slide {
+      flex: 0 0 33.333%; height: 100%;
+      display: flex; flex-direction: column;
+      background: var(--ig);
+      padding: 54px 14px 18px;
+    }
+
+    .slide-hd {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 4px;
+      margin-bottom: 14px;
+    }
+    .slide-icon svg { width: 44px; height: 44px; fill: #fff; }
+    .slide-wordmark {
+      font-family: 'Grand Hotel', cursive;
+      font-size: 36px; color: #fff; line-height: 1;
+    }
+
+    .slide-card {
+      background: #fff; border-radius: 4px;
+      padding: 14px 12px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .s-input { width: 100%; height: 29px; background: #fafafa; border: 1px solid #dbdbdb; border-radius: 3px; }
+    .s-btn   { width: 100%; height: 27px; border-radius: 8px; }
+    .s-dark  { background: #262626; }
+    .s-blue  { background: #0095f6; }
+    .s-or { text-align: center; font-size: 10px; font-weight: 600; color: #8e8e8e; letter-spacing: 1px; }
+    .s-fb { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .s-fb-dot { width: 12px; height: 12px; border-radius: 50%; background: #385185; }
+    .s-fb-bar { height: 7px; width: 80px; background: #385185; border-radius: 4px; }
+
+    .slide-foot { margin-top: auto; padding-top: 10px; text-align: center; }
+    .slide-foot-line { height: 7px; width: 130px; background: rgba(255,255,255,.45); border-radius: 4px; margin: 0 auto; }
+
+    /* ── Coluna da direita ── */
+    .right-col {
+      width: 100%; max-width: 350px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    /* Cabeçalho mobile: ícone câmera + wordmark */
+    .mobile-hd {
+      display: none;
+      flex-direction: column; align-items: center; gap: 6px;
+      margin-bottom: 24px;
+    }
+    .mobile-hd svg { width: 58px; height: 58px; fill: #fff; }
+    .mobile-hd-text {
+      font-family: 'Grand Hotel', cursive;
+      font-size: 54px; color: #fff; line-height: 1;
+    }
+
+    @media (max-width: 735px) { .mobile-hd { display: flex; } }
+
+    /* Caixa de login */
+    .login-box {
+      background: #fff;
+      border: 1px solid #dbdbdb;
+      padding: 40px 40px 24px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+
+    @media (max-width: 735px) {
+      .login-box { border: none; border-radius: 4px; padding: 20px 20px 16px; }
+    }
+
+    /* Logo wordmark (desktop) */
+    .ig-logo-wrap { margin-bottom: 28px; text-align: center; }
+    .ig-logo-wrap span {
+      font-family: 'Grand Hotel', cursive;
+      font-size: 52px; color: #262626; line-height: 1;
+      display: block;
+    }
+    @media (max-width: 735px) { .ig-logo-wrap { display: none; } }
+
+    /* Formulário */
+    .login-form { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+
+    .field-wrap { position: relative; width: 100%; }
+    .field-wrap input {
+      width: 100%;
+      background: #fafafa; border: 1px solid #dbdbdb; border-radius: 3px;
+      color: #262626; font-size: 12px;
+      padding: 9px 44px 7px 8px; height: 38px;
+      outline: none; transition: border-color .1s;
+      font-family: var(--sys);
+    }
+    .field-wrap input:focus { border-color: #a8a8a8; background: #fff; }
+    .field-wrap input::placeholder { color: #8e8e8e; }
+
+    /* Botão Mostrar — só aparece quando há texto no campo */
+    .toggle-pw {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 600; color: #262626;
+      padding: 0; display: none; line-height: 1;
+    }
+    .toggle-pw.show { display: block; }
+
+    /* Botão Entrar */
+    .btn-entrar {
+      margin-top: 8px; width: 100%;
+      background: #0095f6; border: none; border-radius: 8px;
+      color: #fff; font-size: 14px; font-weight: 600;
+      padding: 7px 16px; height: 32px; cursor: pointer;
+      opacity: .4; transition: opacity .15s; pointer-events: none;
+      font-family: var(--sys);
+    }
+    .btn-entrar.ativo { opacity: 1; pointer-events: auto; }
+
+    /* Mobile: botão sempre escuro e ativo, igual ao app */
+    @media (max-width: 735px) {
+      .btn-entrar {
+        background: #262626 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+    }
+
+    /* Divisor OU */
+    .divisor {
+      display: flex; align-items: center; gap: 18px;
+      width: 100%; margin: 18px 0 14px;
+    }
+    .divisor::before, .divisor::after { content:""; flex:1; height:1px; background:#dbdbdb; }
+    .divisor span { font-size: 13px; font-weight: 600; color: #8e8e8e; letter-spacing: 1px; }
+
+    /* Botão Facebook */
+    .btn-fb {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: none; border: none; cursor: pointer;
+      color: #385185; font-size: 14px; font-weight: 600;
+      width: 100%; padding: 4px 0; font-family: var(--sys);
+    }
+    .btn-fb svg { width: 18px; height: 18px; }
+
+    /* Esqueceu a senha */
+    .forgot {
+      display: block; text-align: center; margin-top: 16px;
+      font-size: 12px; color: #00376b; text-decoration: none;
+    }
+    @media (max-width: 735px) { .forgot { color: rgba(255,255,255,.9); } }
+
+    /* Caixa "Cadastre-se" */
+    .signup-box {
+      background: #fff; border: 1px solid #dbdbdb;
+      padding: 20px 40px; text-align: center; font-size: 14px;
+    }
+    .signup-box a { color: #0095f6; font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 735px) {
+      .signup-box {
+        background: rgba(255,255,255,.12); border: none;
+        border-radius: 4px; color: #fff; padding: 16px;
+      }
+      .signup-box a { color: #fff; font-weight: 700; }
+    }
+
+    /* Baixar app */
+    .app-section { text-align: center; padding-top: 4px; }
+    .app-section p { font-size: 14px; margin-bottom: 12px; }
+    @media (max-width: 735px) { .app-section p { color: rgba(255,255,255,.9); } }
+
+    .badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      display: flex; align-items: center; gap: 6px;
+      border: 1px solid #262626; border-radius: 6px;
+      padding: 5px 11px; text-decoration: none;
+      color: #262626; font-size: 12px; font-weight: 600;
+      transition: background .1s;
+    }
+    .badge:hover { background: #efefef; }
+
+    @media (max-width: 735px) {
+      .badge { border-color: rgba(255,255,255,.6); color: #fff; }
+      .badge:hover { background: rgba(255,255,255,.1); }
+    }
+
+    /* ════════════════════════
+       RODAPÉ
+    ════════════════════════ */
+    footer { padding: 24px 16px 32px; text-align: center; }
+    .footer-links {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 6px 16px; margin-bottom: 14px;
+    }
+    .footer-links a { font-size: 11px; color: #8e8e8e; text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    .footer-lang {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; color: #8e8e8e; margin-bottom: 12px;
+    }
+    .footer-lang select {
+      background: none; border: none; color: #8e8e8e;
+      font-size: 12px; cursor: pointer; outline: none;
+    }
+    .footer-copy { font-size: 11px; color: #8e8e8e; }
+
+    @media (max-width: 735px) {
+      .footer-links a,
+      .footer-lang, .footer-lang select,
+      .footer-copy { color: rgba(255,255,255,.6); }
+    }
+
+    /* ════════════════════════
+       TELA 2 — CONSCIENTIZAÇÃO
+    ════════════════════════ */
+    #awareness-screen {
+      display: none; flex: 1; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 28px 16px; background: #fafafa;
+    }
+    #awareness-screen.visible { display: flex; }
+
+    .aw-card {
+      width: 100%; max-width: 500px;
+      background: #fff; border: 1px solid #dbdbdb;
+      border-radius: 12px; padding: 40px 36px 36px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+    }
+
+    .aw-icon { font-size: 56px; display: block; margin-bottom: 16px; }
+    .aw-card h1 { font-size: 22px; font-weight: 700; color: #c62828; margin-bottom: 12px; line-height: 1.3; }
+    .aw-card .lead { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 28px; }
+
+    .blk { border-radius: 6px; padding: 16px 18px; text-align: left; margin-bottom: 16px; }
+    .blk-warn { background: #fff3e0; border-left: 4px solid #ef6c00; }
+    .blk-safe { background: #e8f5e9; border-left: 4px solid #388e3c; }
+
+    .blk h2 { font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 10px; }
+    .blk-warn h2 { color: #bf360c; }
+    .blk-safe h2 { color: #1b5e20; }
+
+    .blk ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .blk ul li { font-size: 13px; line-height: 1.55; }
+    .blk-warn ul li { color: #4e342e; }
+    .blk-safe ul li { color: #2e7d32; }
+
+    .btn-ir {
+      display: block; width: 100%; margin-top: 12px;
+      background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+      border: none; border-radius: 8px; color: #fff;
+      font-size: 15px; font-weight: 700; padding: 13px 20px;
+      cursor: pointer; text-decoration: none; transition: opacity .15s;
+    }
+    .btn-ir:hover { opacity: .9; }
+    .safe-note { margin-top: 12px; font-size: 11px; color: #8e8e8e; }
+
+    @media (max-width: 735px) {
+      .aw-card { border: none; box-shadow: none; padding: 28px 16px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     TELA 1 — LOGIN
+══════════════════════════════════ -->
+<div id="login-screen">
+  <div class="main-row">
+
+    <!-- Mockup (desktop) -->
+    <div class="phone-area">
+      <div class="phone-bg"><div class="phone-bg-screen"></div></div>
+
+      <div class="phone-main">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+
+          <!-- Status bar -->
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">
+              <!-- Sinal -->
+              <svg width="16" height="11" viewBox="0 0 16 11">
+                <rect x="0"    y="5"  width="2.5" height="6"  rx=".8"/>
+                <rect x="4.5"  y="3"  width="2.5" height="8"  rx=".8"/>
+                <rect x="9"    y="1"  width="2.5" height="10" rx=".8"/>
+                <rect x="13.5" y="0"  width="2.5" height="11" rx=".8"/>
+              </svg>
+              <!-- WiFi -->
+              <svg width="15" height="11" viewBox="0 0 15 11">
+                <circle cx="7.5" cy="9.5" r="1.5"/>
+                <path d="M4.2 6.8a4.7 4.7 0 0 1 6.6 0l1.4-1.4a6.7 6.7 0 0 0-9.4 0z"/>
+                <path d="M1.4 4a8.7 8.7 0 0 1 12.2 0L15 2.6A10.7 10.7 0 0 0 0 2.6z"/>
+              </svg>
+              <!-- Bateria -->
+              <svg width="21" height="11" viewBox="0 0 21 11">
+                <rect x="0" y=".8" width="17" height="9.4" rx="2" stroke="white" stroke-width="1.3" fill="none"/>
+                <rect x="17.8" y="3" width="2.2" height="5" rx="1.1"/>
+                <rect x="1.4" y="2.2" width="12" height="6.6" rx="1"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Carrossel de telas do app -->
+          <div class="slides-track">
+
+            <!-- Slide 1 -->
+            <div class="slide">
+              <div class="slide-hd">
+                <div class="slide-icon">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </div>
+                <span class="slide-wordmark">Instagram</span>
+              </div>
+              <div class="slide-card">
+                <div class="s-input"></div>
+                <div class="s-input"></div>
+                <div class="s-btn s-dark"></div>
+                <div class="s-or">OU</div>
+                <div class="s-fb"><div class="s-fb-dot"></div><div class="s-fb-bar"></div></div>
+              </div>
+              <div class="slide-foot"><div class="slide-foot-line"></div></div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+              <div class="slide-hd">
+                <div class="slide-icon">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </div>
+                <span class="slide-wordmark">Instagram</span>
+              </div>
+              <div class="slide-card">
+                <div class="s-input"></div>
+                <div class="s-input"></div>
+                <div class="s-btn s-dark"></div>
+                <div class="s-or">OU</div>
+                <div class="s-fb"><div class="s-fb-dot"></div><div class="s-fb-bar"></div></div>
+              </div>
+              <div class="slide-foot"><div class="slide-foot-line"></div></div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+              <div class="slide-hd">
+                <div class="slide-icon">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </div>
+                <span class="slide-wordmark">Instagram</span>
+              </div>
+              <div class="slide-card">
+                <div class="s-input"></div>
+                <div class="s-input"></div>
+                <div class="s-btn s-dark"></div>
+                <div class="s-or">OU</div>
+                <div class="s-fb"><div class="s-fb-dot"></div><div class="s-fb-bar"></div></div>
+              </div>
+              <div class="slide-foot"><div class="slide-foot-line"></div></div>
+            </div>
+
+          </div><!-- /slides-track -->
+        </div><!-- /phone-screen -->
+      </div><!-- /phone-main -->
+    </div><!-- /phone-area -->
+
+    <!-- Coluna direita -->
+    <div class="right-col">
+
+      <!-- Cabeçalho mobile: câmera + Instagram em script -->
+      <div class="mobile-hd">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span class="mobile-hd-text">Instagram</span>
+      </div>
+
+      <!-- Caixa de login -->
+      <div class="login-box">
+
+        <!-- Logo wordmark (desktop) — Grand Hotel é a fonte mais fiel ao Instagram -->
+        <div class="ig-logo-wrap">
+          <span>Instagram</span>
+        </div>
+
+        <!-- Formulário — zero coleta de dados -->
+        <form class="login-form" id="login-form" onsubmit="mostrarAviso(event)">
+          <div class="field-wrap">
+            <input id="f-user" type="text"
+              placeholder="Número de telefone, nome de usuário ou e-mail"
+              autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="field-wrap">
+            <input id="f-pass" type="password"
+              placeholder="Senha" autocomplete="off" />
+            <button type="button" class="toggle-pw" id="toggle-pw-btn">Mostrar</button>
+          </div>
+          <button type="submit" class="btn-entrar" id="btn-entrar">Entrar</button>
+        </form>
+
+        <div class="divisor"><span>OU</span></div>
+
+        <button class="btn-fb" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#385185">
+            <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+          </svg>
+          Entrar com o Facebook
+        </button>
+
+        <a href="#" class="forgot" onclick="return false;">Esqueceu a senha?</a>
+      </div>
+
+      <!-- Cadastro -->
+      <div class="signup-box">
+        Não tem uma conta?&nbsp;<a href="#" onclick="return false;">Cadastre-se</a>
+      </div>
+
+      <!-- Download -->
+      <div class="app-section">
+        <p>Baixe o aplicativo.</p>
+        <div class="badges">
+          <a class="badge" href="#" onclick="return false;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.37 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            App Store
+          </a>
+          <a class="badge" href="#" onclick="return false;">
+            <svg width="14" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.18 23.76c.3.17.64.24.99.2l12.6-12.6L13.41 8 3.18 23.76zm16.7-12.26L17 9.76 13.58 13.2l3.3 3.3 3.03-1.75c.87-.5.87-1.75-.03-2.25zM2.56 1.04C2.21 1.37 2 1.88 2 2.56v18.88c0 .68.21 1.19.56 1.52L2.67 23 14.44 11.22l-.11-.11L2.56 1.04zM3.18.24l10.23 10.23 3.36-3.36L4.17.04c-.36-.2-.72-.24-1-.2l.01.4z"/>
+            </svg>
+            Google Play
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /right-col -->
+  </div><!-- /main-row -->
+</div><!-- /login-screen -->
+
+
+<!-- ══════════════════════════════════
+     TELA 2 — CONSCIENTIZAÇÃO
+══════════════════════════════════ -->
+<div id="awareness-screen">
+  <div class="aw-card">
+    <span class="aw-icon">⚠️</span>
+    <h1>Você caiu em um golpe de phishing!</h1>
+    <p class="lead">
+      Esta página era uma <strong>simulação educativa</strong>.<br>
+      Nenhum dado seu foi coletado, enviado ou armazenado.<br>
+      Se fosse um golpe real, sua senha já teria sido roubada.
+    </p>
+
+    <div class="blk blk-warn">
+      <h2>Como esse golpe funciona?</h2>
+      <ul>
+        <li>Criminosos copiam a aparência de sites famosos — Instagram, bancos, e-mails — para enganar você.</li>
+        <li>O link chega por WhatsApp, SMS ou e-mail com mensagens como <em>"Sua conta será suspensa"</em> ou <em>"Você ganhou um prêmio"</em>.</li>
+        <li>Ao preencher o formulário falso, o golpista assume sua conta e pode pedir dinheiro aos seus contatos.</li>
+      </ul>
+    </div>
+
+    <div class="blk blk-safe">
+      <h2>Como se proteger?</h2>
+      <ul>
+        <li>Verifique sempre o endereço na barra do navegador — o Instagram real usa <strong>instagram.com</strong>.</li>
+        <li>Desconfie de links recebidos por mensagem, mesmo de amigos.</li>
+        <li>Ative a <strong>autenticação em dois fatores</strong> em todas as suas contas.</li>
+        <li>Nunca informe sua senha em páginas abertas por link — acesse sempre digitando o endereço direto.</li>
+      </ul>
+    </div>
+
+    <a class="btn-ir"
+       href="https://www.instagram.com/main.ej.uem/"
+       target="_blank" rel="noopener noreferrer">
+      Ir para o Instagram oficial →
+    </a>
+    <p class="safe-note">Você será redirecionado para o perfil <strong>@main.ej.uem</strong> no Instagram real.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     RODAPÉ
+══════════════════════════════════ -->
+<footer>
+  <div class="footer-links">
+    <a href="#" onclick="return false;">Meta</a>
+    <a href="#" onclick="return false;">Sobre</a>
+    <a href="#" onclick="return false;">Blog</a>
+    <a href="#" onclick="return false;">Empregos</a>
+    <a href="#" onclick="return false;">Ajuda</a>
+    <a href="#" onclick="return false;">API</a>
+    <a href="#" onclick="return false;">Privacidade</a>
+    <a href="#" onclick="return false;">Termos</a>
+    <a href="#" onclick="return false;">Locais</a>
+    <a href="#" onclick="return false;">Populares</a>
+    <a href="#" onclick="return false;">Instagram Lite</a>
+    <a href="#" onclick="return false;">Threads</a>
+    <a href="#" onclick="return false;">Meta AI</a>
+    <a href="#" onclick="return false;">Contato</a>
+    <a href="#" onclick="return false;">Meta Verified</a>
+  </div>
+  <div class="footer-lang">
+    <select aria-label="Idioma">
+      <option>Português (Brasil)</option>
+      <option>English</option>
+      <option>Español</option>
+    </select> ▾
+  </div>
+  <div class="footer-copy">© 2026 Instagram from Meta</div>
+</footer>
+
+
+<script>
+  // Nenhum dado é coletado, enviado ou armazenado.
+  const fUser = document.getElementById('f-user');
+  const fPass = document.getElementById('f-pass');
+  const btnPw = document.getElementById('toggle-pw-btn');
+  const btnEn = document.getElementById('btn-entrar');
+
+  fUser.addEventListener('input', checkActive);
+  fPass.addEventListener('input', () => {
+    btnPw.classList.toggle('show', fPass.value.length > 0);
+    checkActive();
+  });
+
+  function checkActive() {
+    btnEn.classList.toggle('ativo', fUser.value.length > 0 && fPass.value.length > 0);
+  }
+
+  btnPw.addEventListener('click', () => {
+    const visible = fPass.type === 'text';
+    fPass.type = visible ? 'password' : 'text';
+    btnPw.textContent = visible ? 'Mostrar' : 'Ocultar';
+  });
+
+  function mostrarAviso(e) {
+    e.preventDefault();
+    document.getElementById('login-screen').style.display = 'none';
+    const aw = document.getElementById('awareness-screen');
+    aw.classList.add('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
